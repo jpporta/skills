@@ -1,0 +1,14 @@
+{
+  "name": "jpporta",
+  "owner": {
+    "name": "Joao Porta"
+  },
+  "description": "Joao Porta's agent skills, as an installable Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "jpporta-skills",
+      "source": "./",
+      "description": "Joao Porta's agent skills."
+    }
+  ]
+}

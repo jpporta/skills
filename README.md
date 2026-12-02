@@ -1,34 +1,43 @@
-# agent-skills
+# skills
 
-## live-evidence
+Joao Porta's agent skills, in one repo. Each skill is a folder with a `SKILL.md`, grouped by category: `skills/<category>/<name>/`.
 
-Before/after videos and screenshots of a change running on a project's real local stack, with ground truth on screen and a report that compares them side by side. It works in any repo. The skill is the method plus a small Playwright/ffmpeg kit. Each project keeps its specifics in a local profile, `.evidence/PROJECT.md`, which the agent writes the first time it uses the skill there.
+## Install
 
-```
-skills/live-evidence/
-  SKILL.md                    the method (steps, done criteria, rules)
-  references/                 profile writing, scenario craft, terminal (no-UI) evidence
-  scripts/init.sh             sets up <repo>/.evidence (kit, config, profile, git exclude)
-  scripts/kit/                copied into each project: runner, HUD, sign-in, terminal recorder, assemble, report
-```
-
-### Install
-
-With the [skills CLI](https://github.com/vercel-labs/skills), for Claude Code, Codex, Cursor and others:
+With the [skills CLI](https://github.com/vercel-labs/skills), for Claude Code, Codex, Cursor and other agents:
 
 ```sh
-npx skills add <owner>/agent-skills --skill live-evidence -g   # global
-npx skills add <owner>/agent-skills --skill live-evidence      # this project only
+npx skills add jpporta/skills --list                    # see what's here
+npx skills add jpporta/skills --skill live-evidence -g  # one skill, globally
+npx skills add jpporta/skills -g                        # pick from all of them
 ```
 
-Or copy `skills/live-evidence/` into `~/.claude/skills/` (Claude Code), or into your agent's skills folder.
+As a Claude Code plugin (all public skills at once):
 
-Requirements: Node 18+, `ffmpeg`, and Playwright in the project or anywhere `config.cjs` can point to. `ttyd` is needed only for terminal recordings.
+```
+/plugin marketplace add jpporta/skills
+/plugin install jpporta-skills@jpporta
+```
 
-### First use in a project
+## Skills
 
-Ask the agent for "live evidence" for a change. With no `.evidence/PROJECT.md`, it runs `init.sh` and fills the profile by reading the repo and running each answer. Then it records. Later runs reuse the profile, and add to its Gotchas.
+<!-- skills-index:start -->
 
-### Teaching an agent without installing
+### engineering
 
-[`TEACH.md`](TEACH.md) is a prompt to paste into any agent. It explains the method and has the agent install the skill, or rebuild it in that agent's own skill format.
+| Skill | What it does |
+|---|---|
+| [`live-evidence`](skills/engineering/live-evidence) | Live evidence: record before/after videos and screenshots of a change running on the project's real local stack, with ground truth on screen. |
+
+<!-- skills-index:end -->
+
+## Working on this repo
+
+See [AGENTS.md](AGENTS.md). In short:
+
+- `scripts/new-skill.sh <category> <name>` scaffolds a skill.
+- `scripts/adopt-skill.sh <category> <path>` moves a skill you already have into the bank.
+- `scripts/link-skills.sh` symlinks every skill into `~/.claude/skills`, so edits here are live.
+- `node scripts/sync.mjs` validates the skills and regenerates the index above and `.claude-plugin/plugin.json`. CI runs it with `--check`.
+
+Prompts that teach other agents a skill's practice live in [`docs/teach/`](docs/teach).

@@ -1,6 +1,6 @@
 # Prompt: teach an agent live evidence
 
-Paste everything below the line into the agent. Replace `<SKILL_SOURCE>` with this repo's URL or a local path.
+Paste everything below the line into the agent. `<SKILL_SOURCE>` is `jpporta/skills`, or a local clone path.
 
 ---
 
@@ -8,7 +8,7 @@ You are going to adopt the **live-evidence** practice: before a feature or fix i
 
 ## 1. Install the skill
 
-If you support skills (`SKILL.md` folders), install `skills/live-evidence` from `<SKILL_SOURCE>`: `npx skills add <SKILL_SOURCE> --skill live-evidence -g`, or copy the folder into your skills directory. Read its `SKILL.md` and `references/` in full.
+If you support skills (`SKILL.md` folders), install the `live-evidence` skill from `<SKILL_SOURCE>`: `npx skills add <SKILL_SOURCE> --skill live-evidence -g`, or copy `skills/engineering/live-evidence/` into your skills directory. Read its `SKILL.md` and `references/` in full.
 
 If you don't support skills, keep the same files somewhere you will read before each run, and add one line to your always-loaded instructions (`AGENTS.md`, `CLAUDE.md`, or a system prompt): "Before pushing a feature or fix, or when asked for evidence or a demo, follow `<path>/live-evidence/SKILL.md`."
 

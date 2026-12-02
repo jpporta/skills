@@ -1,0 +1,12 @@
+{
+  "name": "jpporta-skills",
+  "version": "0.1.0",
+  "description": "Joao Porta's agent skills.",
+  "author": {
+    "name": "Joao Porta"
+  },
+  "repository": "https://github.com/jpporta/skills",
+  "skills": [
+    "./skills/engineering/live-evidence"
+  ]
+}
