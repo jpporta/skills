@@ -41,3 +41,7 @@ See [AGENTS.md](AGENTS.md). In short:
 - `node scripts/sync.mjs` validates the skills and regenerates the index above and `.claude-plugin/plugin.json`. CI runs it with `--check`.
 
 Prompts that teach other agents a skill's practice live in [`docs/teach/`](docs/teach).
+
+## License
+
+MIT, see [LICENSE](LICENSE).

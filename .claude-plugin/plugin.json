@@ -6,6 +6,7 @@
     "name": "Joao Porta"
   },
   "repository": "https://github.com/jpporta/skills",
+  "license": "MIT",
   "skills": [
     "./skills/engineering/live-evidence"
   ]
